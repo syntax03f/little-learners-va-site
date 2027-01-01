@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactDetails from '../../components/ContactDetails.astro';
+---
+
+<BaseLayout title="Contact" description="Ask Little Learners After School Activity Center a question.">
+	<div class="container section prose">
+		<h1>Ask us a question</h1>
+		<p>
+			Send us a note and we'll get back to you. Ready to sign up?{' '}
+			<a href="/register/">Register your child</a> instead.
+		</p>
+		<ContactDetails />
+
+		<form
+			name="contact"
+			method="POST"
+			action="/contact/thanks/"
+			data-netlify="true"
+			netlify-honeypot="bot-field"
+		>
+			<input type="hidden" name="form-name" value="contact" />
+			<p class="hidden" aria-hidden="true">
+				<label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+			</p>
+			<p>
+				<label for="name">Your name</label>
+				<input id="name" name="name" type="text" autocomplete="name" required />
+			</p>
+			<p>
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" autocomplete="email" required />
+			</p>
+			<p>
+				<label for="phone">Phone (optional)</label>
+				<input id="phone" name="phone" type="tel" autocomplete="tel" />
+			</p>
+			<p>
+				<label for="message">Your question</label>
+				<textarea id="message" name="message" rows="6" required></textarea>
+			</p>
+			<button class="button" type="submit">Send question</button>
+		</form>
+	</div>
+</BaseLayout>

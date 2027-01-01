@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+
+const posts = (await getCollection('news')).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout title="News" description="News and updates from Little Learners After School Activity Center.">
+	<div class="container section">
+		<h1>News</h1>
+		{
+			posts.length === 0 ? (
+				<p>
+					Nothing posted yet. Check back soon, or <a href="/contact/">send us a question</a>.
+				</p>
+			) : (
+				<div class="card-grid">
+					{posts.map((post) => (
+						<NewsCard post={post} />
+					))}
+				</div>
+			)
+		}
+	</div>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import { site } from '../data/site';
+
+// Blank details are left out.
+const { street, city, state, zip } = site.address;
+---
+
+{site.phone && <p><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></p>}
+{site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+{
+	street && (
+		<address>
+			{street}
+			<br />
+			{[city, [state, zip].filter(Boolean).join(' ')].filter(Boolean).join(', ')}
+		</address>
+	)
+}
+{site.hours && <p class="hours">{site.hours}</p>}
+{
+	site.social.map((s) => (
+		<p>
+			<a href={s.url} rel="noopener">
+				{s.label}
+			</a>
+		</p>
+	))
+}
+
+<style>
+	p,
+	address {
+		margin: 0 0 0.5rem;
+		font-style: normal;
+	}
+	.hours {
+		white-space: pre-line;
+	}
+</style>

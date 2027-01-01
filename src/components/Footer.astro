@@ -1,0 +1,60 @@
+---
+import { site, nav } from '../data/site';
+import ContactDetails from './ContactDetails.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<div class="container row">
+		<div>
+			<img src="/logo-dark.svg" alt={site.name} width="256" height="88" loading="lazy" />
+			<ContactDetails />
+		</div>
+		<nav aria-label="Footer">
+			<ul>
+				{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+			</ul>
+		</nav>
+	</div>
+	<p class="container copyright">&copy; {year} {site.name}</p>
+</footer>
+
+<style>
+	footer {
+		background: var(--navy);
+		color: var(--white);
+		padding-block: 2rem 1rem;
+	}
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 1.5rem 3rem;
+	}
+	img {
+		display: block;
+		margin-bottom: 1rem;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		margin-bottom: 0.4rem;
+	}
+	footer :global(a) {
+		color: var(--white);
+	}
+	footer :global(a:hover) {
+		color: var(--yellow);
+	}
+	footer :global(:focus-visible) {
+		outline-color: var(--yellow);
+	}
+	.copyright {
+		margin-block: 1.5rem 0;
+		font-size: 1rem;
+	}
+</style>

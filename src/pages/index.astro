@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsCard from '../components/NewsCard.astro';
+
+const latest = (await getCollection('news'))
+	.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+	.slice(0, 3);
+---
+
+<BaseLayout>
+	<section class="hero">
+		<div class="container hero-inner">
+			<div>
+				<h1>After school is for learning, playing and making friends</h1>
+				<p class="lead">
+					Little Learners is an after school activity center for kids in Virginia.
+				</p>
+				<p class="actions">
+					<a class="button" href="/register/">Register your child</a>
+					<a class="button secondary" href="/contact/">Ask a question</a>
+				</p>
+			</div>
+			<img src="/fox-and-cardinal.svg" alt="" width="400" height="400" />
+		</div>
+	</section>
+
+	{
+		latest.length > 0 && (
+			<section class="section container">
+				<h2>Latest news</h2>
+				<div class="card-grid">
+					{latest.map((post) => (
+						<NewsCard post={post} />
+					))}
+				</div>
+				<p>
+					<a href="/news/">See all news</a>
+				</p>
+			</section>
+		)
+	}
+
+	<section class="section container">
+		<h2>How to register</h2>
+		<ol>
+			<li><strong>Send the form.</strong> Tell us how to reach you and a little about your child.</li>
+			<li><strong>Hear from us.</strong> We'll contact you to answer questions and talk through the details.</li>
+			<li><strong>Finish signing up.</strong> We'll confirm your child's place with you directly.</li>
+		</ol>
+		<p><a class="button" href="/register/">Start registration</a></p>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		background: var(--purple-soft);
+	}
+	.hero-inner {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		align-items: center;
+		gap: 2rem;
+		padding-block: 2.5rem;
+	}
+	.hero img {
+		justify-self: center;
+	}
+	.lead {
+		font-size: 1.35rem;
+		max-width: 32rem;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+	ol {
+		max-width: 42rem;
+		padding-left: 1.5rem;
+	}
+	li {
+		margin-bottom: 0.75rem;
+	}
+	li::marker {
+		color: var(--purple);
+		font-weight: 800;
+	}
+	@media (max-width: 45rem) {
+		.hero-inner {
+			grid-template-columns: 1fr;
+		}
+		.hero img {
+			width: 16rem;
+			order: -1;
+		}
+	}
+</style>

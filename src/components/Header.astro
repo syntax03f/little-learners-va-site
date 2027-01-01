@@ -1,0 +1,73 @@
+---
+import { site, nav } from '../data/site';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header>
+	<div class="container bar">
+		<a href="/">
+			<img src="/logo.svg" alt={`${site.name}, home`} width="256" height="88" />
+		</a>
+		<nav aria-label="Main">
+			<ul>
+				{
+					nav.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								class:list={{ button: item.href === '/register/' }}
+								aria-current={isCurrent(item.href) ? 'page' : undefined}
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		padding-block: 0.75rem;
+	}
+	img {
+		display: block;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	nav a:not(.button) {
+		color: var(--navy);
+		font-weight: 700;
+		text-decoration: none;
+		padding-block: 0.25rem;
+		border-bottom: 3px solid transparent;
+	}
+	nav a:not(.button):hover,
+	nav a:not(.button)[aria-current='page'] {
+		border-bottom-color: var(--orange);
+	}
+	nav .button {
+		padding: 0.45rem 1.25rem;
+	}
+	@media (max-width: 30rem) {
+		ul {
+			gap: 0.5rem 1rem;
+		}
+	}
+</style>

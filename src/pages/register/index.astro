@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+---
+
+<BaseLayout title="Register" description="Register your child for Little Learners After School Activity Center.">
+	<div class="container section prose">
+		<h1>Register your child</h1>
+		<p>
+			Fill this out and we'll contact you to go over the details. Your child's place isn't
+			confirmed until you hear from us. Please send one form for each child.
+		</p>
+
+		<form
+			name="registration"
+			method="POST"
+			action="/register/thanks/"
+			data-netlify="true"
+			netlify-honeypot="bot-field"
+		>
+			<input type="hidden" name="form-name" value="registration" />
+			<p class="hidden" aria-hidden="true">
+				<label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+			</p>
+
+			<fieldset>
+				<legend>Parent or guardian</legend>
+				<p>
+					<label for="parent-name">Your name</label>
+					<input id="parent-name" name="parent-name" type="text" autocomplete="name" required />
+				</p>
+				<p>
+					<label for="email">Email</label>
+					<input id="email" name="email" type="email" autocomplete="email" required />
+				</p>
+				<p>
+					<label for="phone">Phone</label>
+					<input id="phone" name="phone" type="tel" autocomplete="tel" required />
+				</p>
+			</fieldset>
+
+			<fieldset>
+				<legend>Your child</legend>
+				<p>
+					<label for="child-name">Child's name</label>
+					<input id="child-name" name="child-name" type="text" autocomplete="off" required />
+				</p>
+				<p>
+					<label for="child-age">Age</label>
+					<input id="child-age" name="child-age" type="number" min="1" max="18" required />
+				</p>
+				<p>
+					<label for="grade">Grade (optional)</label>
+					<input id="grade" name="grade" type="text" autocomplete="off" />
+				</p>
+				<p>
+					<label for="school">School (optional)</label>
+					<input id="school" name="school" type="text" autocomplete="off" />
+				</p>
+			</fieldset>
+
+			<fieldset>
+				<legend>What you need</legend>
+				<fieldset>
+					<legend>Days you're interested in</legend>
+					{
+						days.map((day) => (
+							<label class="check">
+								<input type="checkbox" name="days[]" value={day} />
+								{day}
+							</label>
+						))
+					}
+				</fieldset>
+				<p>
+					<label for="start-date">Preferred start date (optional)</label>
+					<input id="start-date" name="start-date" type="date" />
+				</p>
+				<p>
+					<label for="notes">Questions or notes (optional)</label>
+					<span class="hint" id="notes-hint">
+						Please leave out medical details. We'll ask about those when we talk.
+					</span>
+					<textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+				</p>
+			</fieldset>
+
+			<p>We only use this information to contact you about your child's registration.</p>
+			<button class="button" type="submit">Send registration</button>
+		</form>
+	</div>
+</BaseLayout>

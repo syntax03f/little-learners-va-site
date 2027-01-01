@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { resolveImage } from '../lib/images';
+import { formatDate, iso } from '../lib/format';
+
+interface Props {
+	post: CollectionEntry<'news'>;
+}
+const { id, data } = Astro.props.post;
+const img = resolveImage(data.image);
+---
+
+<article>
+	{img && <Image src={img} alt={data.imageAlt ?? ''} width={640} loading="lazy" />}
+	<h3><a href={`/news/${id}/`}>{data.title}</a></h3>
+	<p class="date"><time datetime={iso(data.date)}>{formatDate(data.date)}</time></p>
+	<p>{data.summary}</p>
+</article>
+
+<style>
+	article {
+		background: var(--purple-soft);
+		border-radius: var(--radius);
+		padding: 1.5rem;
+	}
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: 0.6rem;
+		margin-bottom: 1rem;
+	}
+	h3 {
+		margin: 0 0 0.25rem;
+		font-size: 1.4rem;
+	}
+	h3 a {
+		color: var(--purple);
+	}
+	p {
+		margin: 0;
+	}
+	.date {
+		margin-bottom: 0.5rem;
+		font-size: 1rem;
+	}
+</style>

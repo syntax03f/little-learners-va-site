@@ -1,0 +1,59 @@
+# Decap CMS configuration. Edits are saved to GitHub and Netlify rebuilds the site.
+backend:
+  name: github
+  repo: syntax03f/little-learners-va-site
+  branch: main
+  # Netlify acts as the OAuth proxy for GitHub login (set up under
+  # Netlify site settings > Access & security > OAuth).
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+# Simple mode: Publish commits straight to main, which costs one Netlify build.
+
+# Photos live inside src/ so Astro can resize and compress them at build time.
+# The path stored in each entry is relative to the content file.
+media_folder: src/assets/uploads
+public_folder: ../../assets/uploads
+
+site_url: https://www.littlelearnersva.com
+logo_url: https://www.littlelearnersva.com/logo.svg
+display_url: https://www.littlelearnersva.com
+
+collections:
+  - name: news
+    label: News
+    label_singular: News post
+    folder: src/content/news
+    create: true
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{date}})"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Publish date, widget: datetime }
+      - { name: summary, label: Short summary, widget: text }
+      - name: image
+        label: Image
+        widget: image
+        required: false
+        hint: This is public. Get a parent's permission before posting a photo of a child.
+      - { name: imageAlt, label: Image description (for screen readers), widget: string, required: false }
+      - { name: body, label: Story, widget: markdown }
+
+  - name: settings
+    label: Site details
+    files:
+      - name: details
+        label: Contact details and hours
+        file: src/data/details.json
+        description: Anything left blank is hidden on the site.
+        fields:
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: phone, label: Phone, widget: string, required: false }
+          - { name: street, label: Street address, widget: string, required: false }
+          - { name: city, label: City, widget: string, required: false }
+          - { name: state, label: State, widget: string, required: false }
+          - { name: zip, label: ZIP code, widget: string, required: false }
+          - { name: hours, label: Hours, widget: text, required: false }
+          - { name: facebook, label: Facebook page link, widget: string, required: false }
+          - { name: instagram, label: Instagram link, widget: string, required: false }

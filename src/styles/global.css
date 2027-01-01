@@ -1,0 +1,192 @@
+@import '@fontsource-variable/baloo-2';
+@import '@fontsource-variable/nunito';
+
+/*
+  Brand colors from the Little Learners logo guide. Purple, teal and navy are
+  dark enough for text on white or cream. Orange, yellow and blue are for
+  decoration only.
+*/
+:root {
+	--purple: #5a3f92;
+	--purple-dark: #432d70;
+	--purple-soft: #f1edf7;
+	--teal: #1d7d72;
+	--orange: #ee8038;
+	--red: #d5323b;
+	--yellow: #f6c453;
+	--blue: #3b82c4;
+	--cream: #fff0dc;
+	--navy: #2b3345;
+	--white: #ffffff;
+
+	--font-body: 'Nunito Variable', system-ui, sans-serif;
+	--font-heading: 'Baloo 2 Variable', system-ui, sans-serif;
+	--max-width: 68rem;
+	--radius: 1rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: 1.125rem;
+	line-height: 1.6;
+	color: var(--navy);
+	background: var(--white);
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+main {
+	flex: 1;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+	font-weight: 800;
+	line-height: 1.15;
+	color: var(--purple);
+}
+h1 {
+	font-size: clamp(2.25rem, 5vw, 3.25rem);
+	margin-block: 0 1rem;
+}
+h2 {
+	font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+}
+
+a {
+	color: var(--teal);
+	text-underline-offset: 0.2em;
+}
+a:hover {
+	color: var(--purple);
+}
+
+:focus-visible {
+	outline: 3px solid var(--purple);
+	outline-offset: 3px;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.container {
+	width: 100%;
+	max-width: var(--max-width);
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+.section {
+	padding-block: 3rem;
+}
+.section + .section {
+	padding-top: 0;
+}
+.prose > * {
+	max-width: 42rem;
+}
+
+.button {
+	display: inline-block;
+	padding: 0.75rem 1.6rem;
+	border: 2px solid var(--purple);
+	border-radius: 999px;
+	background: var(--purple);
+	color: var(--white);
+	font: inherit;
+	font-weight: 800;
+	text-decoration: none;
+	cursor: pointer;
+}
+.button:hover {
+	background: var(--purple-dark);
+	color: var(--white);
+}
+.button.secondary {
+	background: var(--white);
+	color: var(--purple);
+}
+.button.secondary:hover {
+	background: var(--purple-soft);
+}
+
+.card-grid {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+}
+
+/* Forms */
+.hidden {
+	display: none;
+}
+form label,
+legend {
+	display: block;
+	padding: 0;
+	font-weight: 700;
+	margin-bottom: 0.25rem;
+}
+form .check {
+	font-weight: 400;
+	margin-bottom: 0.4rem;
+}
+.hint {
+	margin: 0 0 0.35rem;
+	font-size: 1rem;
+}
+input:not([type='checkbox'], [type='hidden']),
+textarea {
+	width: 100%;
+	padding: 0.65rem 0.85rem;
+	border: 2px solid #77718a;
+	border-radius: 0.6rem;
+	font: inherit;
+	color: var(--navy);
+	background: var(--white);
+}
+input[type='checkbox'] {
+	width: 1.15rem;
+	height: 1.15rem;
+	margin-right: 0.4rem;
+	vertical-align: -0.15rem;
+	accent-color: var(--purple);
+}
+fieldset {
+	border: 0;
+	margin: 0 0 2rem;
+	padding: 0;
+}
+fieldset fieldset {
+	margin: 1rem 0;
+}
+form > fieldset > legend {
+	font-family: var(--font-heading);
+	font-size: 1.5rem;
+	font-weight: 800;
+	color: var(--purple);
+}
+
+.skip-link {
+	position: absolute;
+	left: -999px;
+	top: 0;
+	background: var(--purple);
+	color: var(--white);
+	padding: 0.75rem 1rem;
+	z-index: 10;
+}
+.skip-link:focus {
+	left: 0;
+	color: var(--white);
+}
