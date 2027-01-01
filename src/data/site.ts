@@ -29,6 +29,7 @@ export const site = {
 export const nav = [
 	{ href: '/', label: 'Home' },
 	{ href: '/news/', label: 'News' },
+	{ href: '/menu/', label: 'Menu' },
 	{ href: '/contact/', label: 'Contact' },
-	{ href: '/register/', label: 'Register' },
+	{ href: '/register/', label: 'Apply' },
 ];

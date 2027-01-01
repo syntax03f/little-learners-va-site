@@ -11,7 +11,7 @@ passwords. Form submissions stay in Netlify and are not stored here.
 
 1. Go to `https://www.littlelearnersva.com/admin/` and choose **Login with GitHub**.
    Your GitHub account needs write access to this repository.
-2. Open **News** to add a post, or **Site details** to change the phone number,
+2. Open **News** to add a post, **Food menu** to update the menu, or **Site details** to change the phone number,
    address, hours and links. Blank details are hidden on the site.
 3. Choose **Publish**, then **Publish now**. Netlify rebuilds the site.
 

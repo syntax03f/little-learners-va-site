@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import data from '../../data/menu.json';
+
+// Editors change menu.json in the CMS under "Food menu". The CMS may drop
+// blank fields, so all are optional.
+const menu: Partial<Record<string, string>> = data;
+
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+	.map((day) => ({ day, food: menu[day.toLowerCase()]?.trim() }))
+	.filter(({ food }) => food);
+---
+
+<BaseLayout title="Food menu" description="The food menu at Little Learners After School Activity Center.">
+	<div class="container section prose">
+		<h1>Food menu</h1>
+		{
+			days.length === 0 ? (
+				<p>
+					The menu isn't posted here yet. Please <a href="/contact/">ask us</a> for the current menu.
+				</p>
+			) : (
+				<>
+					{menu.dates && <p class="dates">{menu.dates}</p>}
+					<dl>
+						{days.map(({ day, food }) => (
+							<div>
+								<dt>{day}</dt>
+								<dd>{food}</dd>
+							</div>
+						))}
+					</dl>
+				</>
+			)
+		}
+		{menu.notes && <p class="notes">{menu.notes}</p>}
+	</div>
+</BaseLayout>
+
+<style>
+	.dates {
+		font-size: 1.35rem;
+		font-weight: 700;
+	}
+	dl > div {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 0.25rem 1rem;
+		padding-block: 0.85rem;
+		border-bottom: 2px solid var(--purple-soft);
+	}
+	dt {
+		font-weight: 800;
+		color: var(--purple);
+	}
+	dd {
+		margin: 0;
+	}
+	dd,
+	.notes {
+		white-space: pre-line;
+	}
+	@media (max-width: 30rem) {
+		dl > div {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

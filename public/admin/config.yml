@@ -40,6 +40,22 @@ collections:
       - { name: imageAlt, label: Image description (for screen readers), widget: string, required: false }
       - { name: body, label: Story, widget: markdown }
 
+  - name: menu
+    label: Food menu
+    files:
+      - name: menu
+        label: Food menu
+        file: src/data/menu.json
+        description: Shown on the Menu page. Days left blank are hidden.
+        fields:
+          - { name: dates, label: Dates this menu covers, widget: string, required: false, hint: "For example: Week of January 4" }
+          - { name: monday, label: Monday, widget: text, required: false }
+          - { name: tuesday, label: Tuesday, widget: text, required: false }
+          - { name: wednesday, label: Wednesday, widget: text, required: false }
+          - { name: thursday, label: Thursday, widget: text, required: false }
+          - { name: friday, label: Friday, widget: text, required: false }
+          - { name: notes, label: Notes (allergies or substitutions), widget: text, required: false }
+
   - name: settings
     label: Site details
     files:
